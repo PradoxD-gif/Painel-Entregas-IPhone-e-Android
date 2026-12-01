@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e2f4c">
+  <meta name="description" content="Acesso rápido aos portais oficiais de entrega">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Confirma Entrega</title>
+</head>
+<body>
+  <header class="app-header">
+    <img src="icon.svg" alt="">
+    <div><h1>Confirma Entrega</h1><p>Acesso rápido aos portais oficiais</p></div>
+    <button id="help" class="ghost">Ajuda</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel">
+      <div class="section-title">ENTREGAS ABERTAS <span id="count"></span></div>
+      <div class="add-row">
+        <button class="platform food99" data-add="99Food">+ 99Food</button>
+        <button class="platform ifood" data-add="iFood">+ iFood</button>
+      </div>
+      <div id="sessions" class="sessions" aria-live="polite"></div>
+      <div class="tools">
+        <input id="address" autocomplete="street-address" placeholder="Endereço para abrir no Maps">
+        <button id="maps" class="maps">Maps</button>
+      </div>
+      <div class="hint">As entregas ficam salvas neste navegador.</div>
+    </section>
+
+    <section class="welcome">
+      <div class="welcome-card">
+        <img src="icon.svg" alt="">
+        <h2>Seus portais oficiais em um só lugar</h2>
+        <p>Crie uma sessão para cada entrega e abra o portal correspondente sem perder a organização.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="help-dialog">
+    <h2>Como usar</h2>
+    <p>Toque em <b>+ 99Food</b> ou <b>+ iFood</b> para criar uma entrega. Depois toque em <b>Abrir portal</b>. O endereço do Maps e as sessões ficam salvos neste navegador.</p>
+    <p>Os portais são oficiais e abrem em uma aba própria do navegador para manter login, teclado e segurança funcionando corretamente.</p>
+    <button id="close-help" class="primary">Entendi</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
