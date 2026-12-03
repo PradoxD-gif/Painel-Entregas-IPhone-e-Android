@@ -9,7 +9,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{ret
 function save(){localStorage.setItem(KEY,JSON.stringify(sessions));}
 function add(platform){sessions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),platform});active=sessions.length-1;save();render()}
 function remove(i){if(sessions.length===1){alert('Mantenha pelo menos uma entrega aberta.');return} sessions.splice(i,1);active=Math.min(active,sessions.length-1);save();render()}
-function openPortal(platform){const url=URLS[platform];const tab=window.open(url,'_blank','noopener,noreferrer');if(!tab)window.location.href=url}
+function openPortal(platform){const url=URLS[platform];const tab=window.open(url,'_blank');if(!tab||tab.closed)window.location.assign(url)}
 function render(){
   $('#count').textContent=sessions.length?`(${sessions.length})`:'';
   const box=$('#sessions');box.innerHTML='';
@@ -35,4 +35,4 @@ $('#donate').onclick=()=>$('#donation-dialog').showModal();
 $('#close-donation').onclick=()=>$('#donation-dialog').close();
 $('#copy-pix').onclick=async()=>{try{await navigator.clipboard.writeText(PIX_KEY)}catch{const t=document.createElement('textarea');t.value=PIX_KEY;document.body.append(t);t.select();document.execCommand('copy');t.remove()}$('#copy-pix').textContent='Chave Pix copiada!';setTimeout(()=>$('#copy-pix').textContent='Copiar chave Pix',1800)};
 if(!sessions.length)add('99Food');else render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
