@@ -21,6 +21,14 @@ function render(){
 }
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
 $('#maps').onclick=()=>{const q=$('#address').value.trim();if(!q){$('#address').focus();return}location.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`};
+$('#voice').onclick=()=>{
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition){alert('Seu navegador não oferece ditado por voz nesta página. Use o microfone do teclado.');return}
+  const r=new Recognition();r.lang='pt-BR';r.interimResults=false;r.maxAlternatives=1;
+  $('#voice').textContent='●';r.onresult=e=>{$('#address').value=e.results[0][0].transcript};
+  r.onerror=()=>alert('Não consegui ouvir. Verifique a permissão do microfone e tente novamente.');
+  r.onend=()=>{$('#voice').textContent='🎙'};r.start();
+};
 $('#help').onclick=()=>$('#help-dialog').showModal();$('#close-help').onclick=()=>$('#help-dialog').close();
 if(!sessions.length)add('99Food');else render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
