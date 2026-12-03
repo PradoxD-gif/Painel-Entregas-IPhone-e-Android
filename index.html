@@ -14,7 +14,10 @@
   <header class="app-header">
     <img src="icon.svg" alt="">
     <div><h1>Confirma Entrega</h1><p>Acesso rápido aos portais oficiais</p></div>
-    <button id="help" class="ghost">Ajuda</button>
+    <div class="header-actions">
+      <button id="donate" class="donate">♥ Doar</button>
+      <button id="help" class="ghost">Ajuda</button>
+    </div>
   </header>
 
   <main class="app-shell">
@@ -47,6 +50,14 @@
     <p>Toque em <b>+ 99Food</b> ou <b>+ iFood</b> para criar uma entrega. Depois toque em <b>Abrir portal</b>. O endereço do Maps e as sessões ficam salvos neste navegador.</p>
     <p>Os portais são oficiais e abrem em uma aba própria do navegador para manter login, teclado e segurança funcionando corretamente.</p>
     <button id="close-help" class="primary">Entendi</button>
+  </dialog>
+  <dialog id="donation-dialog" class="donation-dialog">
+    <h2>Ajude o Confirma Entrega</h2>
+    <p>Se puder contribuir, qualquer valor ajuda muito no desenvolvimento do app e na minha jornada para comprar um carro. Minha filhinha está a caminho, e esse apoio vai ajudar nossa família a ter mais segurança e mobilidade. Obrigado de coração!</p>
+    <img src="pix_qr.jpg" alt="QR Code Pix para doação" class="pix-qr">
+    <p class="pix-details"><b>MANASSES LUIZ DOS SANTOS</b><br>Chave Pix: <b>319.642.458-85</b></p>
+    <button id="copy-pix" class="primary">Copiar chave Pix</button>
+    <button id="close-donation" class="secondary">Fechar</button>
   </dialog>
   <script src="app.js"></script>
 </body>

@@ -30,5 +30,9 @@ $('#voice').onclick=()=>{
   r.onend=()=>{$('#voice').textContent='🎙'};r.start();
 };
 $('#help').onclick=()=>$('#help-dialog').showModal();$('#close-help').onclick=()=>$('#help-dialog').close();
+const PIX_KEY='319.642.458-85';
+$('#donate').onclick=()=>$('#donation-dialog').showModal();
+$('#close-donation').onclick=()=>$('#donation-dialog').close();
+$('#copy-pix').onclick=async()=>{try{await navigator.clipboard.writeText(PIX_KEY)}catch{const t=document.createElement('textarea');t.value=PIX_KEY;document.body.append(t);t.select();document.execCommand('copy');t.remove()}$('#copy-pix').textContent='Chave Pix copiada!';setTimeout(()=>$('#copy-pix').textContent='Copiar chave Pix',1800)};
 if(!sessions.length)add('99Food');else render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
